@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stephanie Ferreira dos Santos · Segurança e governança de IA</title>
+<meta name="description" content="Especialista em segurança e governança de sistemas de IA: due diligence de fornecedores, red team de agentes, risco de terceiros, ISO/IEC 42001, NIST AI RMF, EU AI Act e OWASP Top 10 for LLM.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stephanie Ferreira dos Santos · Segurança e governança de IA">
+<meta property="og:description" content="Due diligence de IA, red team de agentes e gestão de risco de terceiros, com base em ISO/IEC 42001, NIST AI RMF, EU AI Act e OWASP Top 10 for LLM.">
+<meta name="theme-color" content="#0b2b1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v9c0 7 5 12 12 14 7-2 12-7 12-14V7L16 2Z' fill='none' stroke='%230a7c3c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='m10 16 4 4 8-8' fill='none' stroke='%230a7c3c' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f7f9f7; --surface:#ffffff; --text:#13231d; --text-2:#5b6c67; --line:#e2eae5;
+    --band:#0b2b1c; --accent:#0a7c3c; --accent-2:#8fe0b4;
+    --radius:16px; --maxw:960px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0a1611; --surface:#10211a; --text:#eaf2ee; --text-2:#9fb3aa; --line:#1e3a2e; --band:#06130d; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+
+  header.hero{background:linear-gradient(160deg,var(--band),#0f4a2f);color:#fff;padding:72px 0 64px}
+  header.hero .eyebrow{color:var(--accent-2)}
+  .mark{width:44px;height:44px;margin-bottom:22px}
+  header.hero h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0 .3em;max-width:18ch}
+  header.hero p{font-size:1.2rem;color:#d7ece0;max-width:56ch;margin:0 0 28px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.98rem;border:1.5px solid transparent}
+  .btn-primary{background:#fff;color:var(--band)}
+  .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{border-color:#fff;text-decoration:none}
+  .btn-primary:hover{text-decoration:none;background:var(--accent-2)}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:1.6rem;margin:.2em 0 .1em}
+  .lead-2{color:var(--text-2);max-width:62ch;margin:.4em 0 0}
+
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:30px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{font-size:1.12rem;margin:0 0 6px}
+  .card p{margin:0;color:var(--text-2);font-size:.96rem}
+
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:.9rem;font-weight:500}
+  .chip b{color:var(--accent)}
+
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px}
+  .proj .tag{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+  .proj h3{font-size:1.1rem;margin:0}
+  .proj p{margin:0;color:var(--text-2);font-size:.94rem;flex:1}
+  .proj .live{font-size:.85rem;font-weight:600}
+
+  footer{padding:48px 0 60px;border-bottom:0}
+  footer .actions{margin-top:18px}
+  footer .btn-primary{background:var(--accent);color:#fff}
+  footer .btn-ghost{border-color:var(--line);color:var(--text)}
+  .muted{color:var(--text-2);font-size:.86rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2 4 7v9c0 7 5 12 12 14 7-2 12-7 12-14V7L16 2Z" stroke="#8fe0b4" stroke-width="2" stroke-linejoin="round"/><path d="m10 16 4 4 8-8" stroke="#8fe0b4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="eyebrow">Segurança e governança de IA</div>
+  <h1>Stephanie Ferreira dos Santos</h1>
+  <p>Trabalho com confiança em sistemas de inteligência artificial: due diligence de fornecedores, red team de agentes e gestão de risco de terceiros, com base em normas e evidências, não em promessas.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://soaitrust.com" rel="noopener">Ver a SoAITrust</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/company/soaitrust/" rel="noopener">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://github.com/Stephaniefdsantos" rel="noopener">GitHub</a>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <div class="eyebrow">O que eu faço</div>
+  <h2>Levo tecnologia e compliance a olharem o mesmo resultado</h2>
+  <p class="lead-2">Quem constrói IA precisa de governança desde o primeiro sprint. Quem assina o risco (privacidade, jurídico, compliance) precisa enxergar dentro do sistema. Eu faço a ponte entre os dois lados, com um método próprio e auditável.</p>
+  <div class="pillars">
+    <div class="card"><h3>Due diligence de IA</h3><p>Avaliação de segurança e governança de sistemas de IA de fornecedores, com verificação de certificações na fonte, scorecard e plano de ação.</p></div>
+    <div class="card"><h3>Red team de agentes</h3><p>Testes adversariais com cenários e verificador objetivo: prompt injection, vazamento de dados, agência excessiva, fraude. Antes do lançamento e em produção.</p></div>
+    <div class="card"><h3>Risco de terceiros (TPRM de IA)</h3><p>Um mesmo critério para dezenas de fornecedores com IA embutida: criticidade, questionário, evidências, contrato e monitoramento.</p></div>
+    <div class="card"><h3>Privacidade e regulação</h3><p>LGPD, GDPR e EU AI Act aplicados ao ciclo de vida do sistema: avaliação de impacto, supervisão humana e decisões automatizadas.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Base técnica</div>
+  <h2>Normas e frameworks que eu aplico</h2>
+  <p class="lead-2">Não é opinião: cada avaliação se apoia em padrões internacionais reconhecidos, mapeados entre si.</p>
+  <div class="chips">
+    <span class="chip"><b>ISO/IEC 42001</b> · gestão de IA</span>
+    <span class="chip"><b>ISO/IEC 27001</b> · segurança da informação</span>
+    <span class="chip"><b>NIST AI RMF</b> · Govern · Map · Measure · Manage</span>
+    <span class="chip"><b>EU AI Act</b> · Reg. (UE) 2024/1689</span>
+    <span class="chip"><b>OWASP Top 10 for LLM</b></span>
+    <span class="chip"><b>MITRE ATLAS</b></span>
+    <span class="chip"><b>SOC 2</b> · AICPA TSC</span>
+    <span class="chip"><b>LGPD · GDPR</b></span>
+    <span class="chip"><b>ISO/IEC 23894</b> · risco de IA</span>
+    <span class="chip"><b>Bacen</b> · Res. CMN 4.893 · BCB 85</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow">Trabalho</div>
+  <h2>Projetos e produtos</h2>
+  <p class="lead-2">Uma linha de trabalho dedicada a tornar a adoção de IA segura, governável e auditável. O método e os materiais detalhados ficam com clientes; aqui está o panorama.</p>
+  <div class="projects">
+    <div class="proj"><span class="tag">Produto · no ar</span><h3>SoAITrust</h3><p>Plataforma de due diligence de segurança e governança para fornecedores de sistemas de IA. Metodologia própria, avaliação independente, selo verificável.</p><a class="live" href="https://soaitrust.com" rel="noopener">soaitrust.com →</a></div>
+    <div class="proj"><span class="tag">Serviço</span><h3>Red team de agentes</h3><p>Biblioteca de cenários adversariais com verificador objetivo e rubrica, aplicada no ciclo de avaliação: testar, proteger a partir dos achados, retestar.</p></div>
+    <div class="proj"><span class="tag">Toolkit</span><h3>Governança de IA aplicada</h3><p>Inventário de sistemas de IA, gerador de DPIA/AIIA, taxonomia de riscos, classificação de dados e controles de governança em nuvem.</p></div>
+    <div class="proj"><span class="tag">Pesquisa</span><h3>LLM Security Lab</h3><p>Estudo prático de vulnerabilidades de aplicações com LLM e agentes, mapeadas ao OWASP Top 10 for LLM e ao MITRE ATLAS.</p></div>
+    <div class="proj"><span class="tag">Conteúdo</span><h3>Radar de incidentes de IA</h3><p>Acervo de casos reais de falhas de segurança e governança de IA, com fonte primária e a lição para quem compra ou vende IA.</p></div>
+    <div class="proj"><span class="tag">Educação</span><h3>SoAITrust Academy</h3><p>Formação prática em governança e segurança de IA para liderança de tecnologia, privacidade, jurídico e compliance.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="eyebrow">Contato</div>
+  <h2>Vamos conversar sobre risco de IA</h2>
+  <p class="lead-2">Avaliação de fornecedores, red team de agentes, governança e adequação ao EU AI Act, LGPD e normas setoriais.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="https://soaitrust.com" rel="noopener">soaitrust.com</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/company/soaitrust/" rel="noopener">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://github.com/Stephaniefdsantos" rel="noopener">GitHub</a>
+  </div>
+  <p class="muted">© <span id="y"></span> Stephanie Ferreira dos Santos · Inteligência que protege o seu negócio.</p>
+</div></footer>
+</main>
+<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+</body>
+</html>
